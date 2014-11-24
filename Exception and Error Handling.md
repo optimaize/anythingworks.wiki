@@ -17,7 +17,7 @@ Example code:
 
 Soap faults should be sent to the client over HTTP with a status code of 500 in case of a server error, and 400 in case of a client mistake. However, this is not strict. Client errors could also be sent as a 500. Or all errors could go with a 200. There are setups where the error codes cause problems (firewalls). 
 
-Note that any other codes than 200, 202, 400 and 500 are not permitted by the SOAP 1.2/HTTP specification. And for example the JAX-WS reference implementation throws a ClientTransportException and therefore hides the soap fault the the server sends any other response code.
+Note that any other codes than 200, 202, 400 and 500 are not permitted by the SOAP 1.2/HTTP specification. And for example the JAX-WS reference implementation throws a ClientTransportException and therefore hides the soap fault the the server sends any other response code. If the message is in SOAP 1.1/HTTP format, 400 isn't allowed either.
 
 It is not up to this library to select the code.
 
